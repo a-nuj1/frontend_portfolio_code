@@ -1,26 +1,103 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-putty: #e6e1d3;
+  --color-panel: #f3f0e8;
+  --color-recess: #cfc9b8;
+  --color-ink: #1a1814;
+  --color-ink-soft: #4a463d;
+  --color-cobalt: #2547f5;
+  --color-cobalt-tint: #dfe3ff;
+  --color-mustard: #f2b705;
+  --color-signal: #e5392b;
+  --color-live: #1f9d55;
+  --font-sans: var(--font-hubot), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fredoka), var(--font-hubot), sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+:root { color-scheme: light; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+html { background: var(--color-putty); scroll-padding-top: 5rem; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-putty);
+  background-image: radial-gradient(rgb(26 24 20 / 0.12) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--color-mustard); color: var(--color-ink); }
+
+@layer components {
+/* ---- Instrument-panel primitives ---------------------------------- */
+
+/* Raised keycap: 1px ink hairline + 3px lower bevel; presses 2px on :active */
+.key {
+  --bevel: 3px;
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border: 1px solid var(--color-ink);
+  border-radius: 4px;
+  background: var(--color-panel);
+  color: var(--color-ink);
+  box-shadow: 0 var(--bevel) 0 var(--color-ink);
+  font-family: var(--font-mono); font-size: .75rem; font-weight: 500;
+  letter-spacing: .12em; text-transform: uppercase;
+  padding: .6rem 1rem; cursor: pointer;
+  transition: transform 120ms cubic-bezier(.2,.8,.2,1), box-shadow 120ms cubic-bezier(.2,.8,.2,1), background-color 120ms;
+  will-change: transform;
+}
+.key:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--color-ink); }
+.key:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--color-ink); }
+.key:focus-visible, .field:focus-visible { outline: 2px solid var(--color-cobalt); outline-offset: 2px; }
+.key--mustard { background: var(--color-mustard); }
+.key--ink { background: var(--color-ink); color: var(--color-panel); }
+.key--signal { background: var(--color-signal); color: var(--color-panel); }
+.key--lg { font-family: var(--font-sans); font-size: 1.125rem; letter-spacing: 0; text-transform: none; font-weight: 600; padding: 1rem 1.75rem; }
+
+/* Hero name: extruded keycap letters that press down on hover */
+.hero-letter {
+  display: inline-block; cursor: default;
+  text-shadow: 0 .06em 0 var(--color-mustard);
+  transition: transform 120ms cubic-bezier(.2,.8,.2,1), text-shadow 120ms cubic-bezier(.2,.8,.2,1);
+}
+.hero-letter:hover { transform: translateY(.045em); text-shadow: 0 .015em 0 var(--color-mustard); }
+
+.panel {
+  background: var(--color-panel);
+  border: 1px solid var(--color-ink);
+  border-radius: 4px;
+  box-shadow: 0 3px 0 var(--color-ink);
+}
+
+.label {
+  font-family: var(--font-mono); font-size: .6875rem; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--color-ink-soft);
+}
+
+.field {
+  width: 100%; background: var(--color-recess); border: 1px solid var(--color-ink);
+  border-radius: 4px; padding: .75rem .9rem; font: inherit; color: var(--color-ink);
+}
+.field::placeholder { color: rgb(26 24 20 / .55); }
+
+/* Signature cartridge: big top-left radius + semicircular notch on the right edge */
+.cartridge {
+  --r: 72px; --n: 22px; --ny: 72%;
+  border-top-left-radius: var(--r);
+  -webkit-mask: radial-gradient(circle var(--n) at 100% var(--ny), #0000 calc(var(--n) - .5px), #000 var(--n));
+          mask: radial-gradient(circle var(--n) at 100% var(--ny), #0000 calc(var(--n) - .5px), #000 var(--n));
+}
+.cartridge-spine { --r: 14px; --n: 9px; --ny: 50%; }
+.plate { border-top-left-radius: 72px; }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
